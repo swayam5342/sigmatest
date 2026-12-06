@@ -13,7 +13,7 @@
 [![Input](https://img.shields.io/badge/logs-JSON%20Lines-4cb3f0?style=flat-square&labelColor=0d3a55)](#log-format)
 [![Tests](https://img.shields.io/badge/tests-go%20test-4cb3f0?style=flat-square&logo=go&logoColor=white&labelColor=0d3a55)](#verification--testing)
 
-[Quick Start](#quick-start) &nbsp;&middot;&nbsp; [Example Output](#example-output) &nbsp;&middot;&nbsp; [Supported Sigma](#supported-sigma) &nbsp;&middot;&nbsp; [Architecture](#architecture)
+[Demo](#demo) &nbsp;&middot;&nbsp; [Quick Start](#quick-start) &nbsp;&middot;&nbsp; [Example Output](#example-output) &nbsp;&middot;&nbsp; [Supported Sigma](#supported-sigma) &nbsp;&middot;&nbsp; [Architecture](#architecture)
 
 </div>
 
@@ -23,10 +23,27 @@
 
 | | |
 | :--- | :--- |
-| **Overview** | [How It Works](#how-it-works) &middot; [Example Output](#example-output) |
+| **Overview** | [Demo](#demo) &middot; [How It Works](#how-it-works) &middot; [Example Output](#example-output) |
 | **Setup** | [Prerequisites](#prerequisites) &middot; [Quick Start](#quick-start) &middot; [Flags](#flags) |
 | **Reference** | [Supported Sigma](#supported-sigma) &middot; [Query Format](#query-format) &middot; [Log Format](#log-format) &middot; [Sample Rules](#sample-rules) &middot; [Architecture](#architecture) |
 | **Testing** | [Verification & Testing](#verification--testing) |
+
+<br>
+
+## Demo
+
+<p align="center">
+  <img src="docs/demo.gif" alt="sigmatest printing a Sigma rule, running it over a log with a malformed line, then running all four sample rules over the 12-event sample log" width="100%">
+</p>
+
+| | Command | What it shows |
+| :---: | :--- | :--- |
+| 1 | `cat rules/lsass_access.yml` | A Sigma rule: Sysmon event 10 targeting `lsass.exe`. |
+| 2 | `go run . -logs testdata/mixed.jsonl` | The malformed line 2 is reported on stderr and skipped; the rule still catches lines 1 and 3, including the upper-case `LSASS.EXE`. |
+| 3 | `go run . \| cut -c -135` | All four sample rules over the 12-event sample: 6 hits (event lines cut to fit the frame). |
+
+> [!TIP]
+> The demo is scripted with [VHS](https://github.com/charmbracelet/vhs). Regenerate it from the repo root with `vhs docs/demo.tape` (needs `pwsh`, `go` and `cut` on `PATH`).
 
 <br>
 
