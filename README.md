@@ -13,7 +13,7 @@
 [![Input](https://img.shields.io/badge/logs-JSON%20Lines-4cb3f0?style=flat-square&labelColor=0d3a55)](#log-format)
 [![Tests](https://img.shields.io/badge/tests-go%20test-4cb3f0?style=flat-square&logo=go&logoColor=white&labelColor=0d3a55)](#verification--testing)
 
-[**Website**](https://swayam5342.github.io/sigmatest/) &nbsp;&middot;&nbsp; [Demo](#demo) &nbsp;&middot;&nbsp; [Quick Start](#quick-start) &nbsp;&middot;&nbsp; [Example Output](#example-output) &nbsp;&middot;&nbsp; [Supported Sigma](#supported-sigma) &nbsp;&middot;&nbsp; [Architecture](#architecture)
+[**Website**](https://github.swayam.li/sigmatest/) &nbsp;&middot;&nbsp; [Demo](#demo) &nbsp;&middot;&nbsp; [Quick Start](#quick-start) &nbsp;&middot;&nbsp; [Example Output](#example-output) &nbsp;&middot;&nbsp; [Supported Sigma](#supported-sigma) &nbsp;&middot;&nbsp; [Architecture](#architecture)
 
 </div>
 
