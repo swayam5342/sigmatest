@@ -103,7 +103,7 @@ func TestBoolNodes(t *testing.T) {
 	a := mustFM(t, "A", nil, "1")
 	b := mustFM(t, "B", nil, "1")
 	for _, c := range []struct {
-		e                    map[string]any
+		e                   map[string]any
 		and, or, notA, notB bool
 	}{
 		{ev("A", "1", "B", "1"), true, true, false, false},

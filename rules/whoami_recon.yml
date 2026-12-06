@@ -1,0 +1,12 @@
+title: Whoami Privilege Discovery
+id: 4c8d2e6f-7a1b-4c3d-9e5f-1a2b3c4d5e40
+status: experimental
+description: whoami run with /all or /priv to enumerate the current user's privileges.
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    CommandLine|re: '(?i)whoami\s+/(all|priv)'
+  condition: selection
+level: low

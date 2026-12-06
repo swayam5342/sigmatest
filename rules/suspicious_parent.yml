@@ -1,0 +1,18 @@
+title: Office Application Spawning Shell
+id: 9e3a5b7c-1d2f-4a6b-8c9d-3e4f5a6b7c30
+status: experimental
+description: Word or Excel starting cmd or PowerShell, a sign of a malicious macro.
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  sel_parent:
+    ParentImage|endswith:
+      - '\winword.exe'
+      - '\excel.exe'
+  sel_child:
+    Image|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+  condition: all of sel_*
+level: medium

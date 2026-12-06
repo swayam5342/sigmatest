@@ -1,0 +1,12 @@
+{"EventID":1,"Image":"C:\\Windows\\explorer.exe","CommandLine":"explorer.exe","ParentImage":"C:\\Windows\\System32\\userinit.exe","User":"CORP\\alice"}
+{"EventID":1,"Image":"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe","CommandLine":"powershell.exe -NoP -enc SQBFAFgA","ParentImage":"C:\\Windows\\System32\\cmd.exe","User":"CORP\\alice"}
+{"EventID":1,"Image":"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe","CommandLine":"powershell.exe -ExecutionPolicy Bypass -EncodedCommand ZQBjAGgAbwA=","ParentImage":"C:\\Windows\\System32\\msiexec.exe","User":"NT AUTHORITY\\SYSTEM"}
+{"EventID":1,"Image":"C:\\Windows\\System32\\cmd.exe","CommandLine":"cmd.exe /c whoami /priv","ParentImage":"C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE","User":"CORP\\bob"}
+{"EventID":1,"Image":"C:\\Windows\\System32\\cmd.exe","CommandLine":"cmd.exe /c dir","ParentImage":"C:\\Windows\\explorer.exe","User":"CORP\\alice"}
+{"EventID":1,"Image":"C:\\Windows\\System32\\whoami.exe","CommandLine":"whoami","ParentImage":"C:\\Windows\\System32\\cmd.exe","User":"CORP\\alice"}
+{"EventID":10,"SourceImage":"C:\\Users\\bob\\AppData\\Local\\Temp\\procdump64.exe","TargetImage":"C:\\Windows\\System32\\lsass.exe","GrantedAccess":"0x1fffff"}
+{"EventID":11,"Image":"C:\\Windows\\System32\\svchost.exe","TargetImage":"C:\\Windows\\System32\\lsass.exe","TargetFilename":"C:\\Windows\\Temp\\debug.log"}
+{"EventID":10,"SourceImage":"C:\\Windows\\System32\\svchost.exe","TargetImage":"C:\\Windows\\System32\\services.exe","GrantedAccess":"0x1000"}
+{"EventID":1,"Image":"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe","CommandLine":"powershell.exe -c Get-Process","ParentImage":"C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE","User":"CORP\\bob"}
+{"EventID":1,"Image":"C:\\Windows\\System32\\whoami.exe","CommandLine":"whoami   /ALL","ParentImage":"C:\\Windows\\System32\\cmd.exe","User":"CORP\\bob"}
+{"EventID":1,"Image":"C:\\Windows\\System32\\notepad.exe","CommandLine":"notepad.exe C:\\Users\\alice\\notes.txt","ParentImage":"C:\\Windows\\explorer.exe","User":"CORP\\alice"}

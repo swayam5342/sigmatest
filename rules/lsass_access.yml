@@ -1,0 +1,13 @@
+title: LSASS Process Memory Access
+id: 2d9c4a1e-8f3b-4e6a-b7c2-5a1e9d3f4b20
+status: experimental
+description: A process opened a handle to lsass.exe, typical of credential dumping tools.
+logsource:
+  product: windows
+  service: sysmon
+detection:
+  selection:
+    EventID: 10
+    TargetImage|endswith: '\lsass.exe'
+  condition: selection
+level: critical

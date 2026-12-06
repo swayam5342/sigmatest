@@ -1,0 +1,6 @@
+title: Uses Unsupported Modifier
+level: low
+detection:
+  selection:
+    CommandLine|base64offset|contains: x
+  condition: selection
