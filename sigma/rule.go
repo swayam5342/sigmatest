@@ -70,6 +70,12 @@ func ParseRule(data []byte) (*Rule, error) {
 // compileSelection turns one named detection block into a Node:
 // a map ANDs its fields, a list of maps ORs them.
 func compileSelection(name string, v any) (Node, error) {
+	if m, ok := v.(map[string]any); ok && len(m) == 0 {
+		return nil, fmt.Errorf("selection %q is empty", name)
+	}
+	if l, ok := v.([]any); ok && len(l) == 0 {
+		return nil, fmt.Errorf("selection %q is empty", name)
+	}
 	switch sel := v.(type) {
 	case map[string]any:
 		keys := make([]string, 0, len(sel))

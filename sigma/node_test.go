@@ -40,6 +40,8 @@ func TestFieldMatch(t *testing.T) {
 		{"wildcard question", "F", nil, []any{"a?c"}, ev("F", "abc"), true},
 		{"escaped star literal", "F", nil, []any{`a\*b`}, ev("F", "a*b"), true},
 		{"escaped star not wildcard", "F", nil, []any{`a\*b`}, ev("F", "axxb"), false},
+		{"escaped backslash then wildcard", "Image", []string{"startswith"}, []any{`C:\Users\\*\AppData`}, ev("Image", `C:\Users\bob\AppData\x`), true},
+		{"escaped backslash is one backslash", "F", nil, []any{`a\\b`}, ev("F", `a\b`), true},
 		{"list is OR", "F", []string{"contains"}, []any{"x", "y"}, ev("F", "--y--"), true},
 		{"all is AND", "F", []string{"contains", "all"}, []any{"x", "y"}, ev("F", "--y--"), false},
 		{"all both present", "F", []string{"contains", "all"}, []any{"x", "y"}, ev("F", "-x-y-"), true},

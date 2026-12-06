@@ -85,6 +85,49 @@ func TestRunBadInputsContinue(t *testing.T) {
 	}
 }
 
+func writeLog(t *testing.T, lines ...string) string {
+	t.Helper()
+	p := filepath.Join(t.TempDir(), "log.jsonl")
+	if err := os.WriteFile(p, []byte(strings.Join(lines, "\n")+"\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	return p
+}
+
+const lsassHit = `{"EventID":10,"TargetImage":"C:\\Windows\\System32\\lsass.exe"}`
+
+func TestRunLongLineContinues(t *testing.T) {
+	long := `{"x":"` + strings.Repeat("a", 2<<20) + `"}`
+	var out, errb bytes.Buffer
+	if err := run("rules", writeLog(t, lsassHit, long, lsassHit), &out, &errb); err != nil {
+		t.Fatal(err)
+	}
+	if got := hitsFor(t, out.String(), "LSASS Process Memory Access"); !reflect.DeepEqual(got, []int{1, 3}) {
+		t.Errorf("hits %v, want [1 3]", got)
+	}
+	if !strings.Contains(out.String(), "3 events") {
+		t.Errorf("long line should still be an event:\n%s", out.String())
+	}
+}
+
+func TestRunRejectsMalformedLines(t *testing.T) {
+	var out, errb bytes.Buffer
+	log := writeLog(t, lsassHit+` trailing junk`, `null`, lsassHit)
+	if err := run("rules", log, &out, &errb); err != nil {
+		t.Fatal(err)
+	}
+	e := errb.String()
+	if !strings.Contains(e, "line 1:") || !strings.Contains(e, "line 2:") {
+		t.Errorf("stderr should report lines 1 and 2:\n%s", e)
+	}
+	if got := hitsFor(t, out.String(), "LSASS Process Memory Access"); !reflect.DeepEqual(got, []int{3}) {
+		t.Errorf("hits %v, want [3]", got)
+	}
+	if !strings.Contains(out.String(), "1 events") {
+		t.Errorf("only line 3 should be an event:\n%s", out.String())
+	}
+}
+
 func TestRunMissingLogFile(t *testing.T) {
 	var out, errb bytes.Buffer
 	if err := run("rules", "nope.jsonl", &out, &errb); err == nil {

@@ -85,21 +85,39 @@ func readEvents(path string, stderr io.Writer) ([]event, error) {
 	}
 	defer f.Close()
 	var events []event
-	sc := bufio.NewScanner(f)
-	sc.Buffer(make([]byte, 64*1024), 1024*1024)
-	for n := 1; sc.Scan(); n++ {
-		raw := sc.Bytes()
-		if len(bytes.TrimSpace(raw)) == 0 {
-			continue
+	r := bufio.NewReader(f) // ReadBytes, not Scanner: no line-length cap to abort the run
+	for n := 1; ; n++ {
+		raw, readErr := r.ReadBytes('\n')
+		if readErr != nil && readErr != io.EOF {
+			return nil, readErr
 		}
-		var fields map[string]any
-		dec := json.NewDecoder(bytes.NewReader(raw))
-		dec.UseNumber() // keep numbers as exact text so EventID 1 never looks like 1.0 or 1e+00
-		if err := dec.Decode(&fields); err != nil {
-			fmt.Fprintf(stderr, "%s: line %d: %v\n", path, n, err)
-			continue
+		raw = bytes.TrimRight(raw, "\r\n")
+		if len(bytes.TrimSpace(raw)) > 0 {
+			if fields, err := parseEvent(raw); err != nil {
+				fmt.Fprintf(stderr, "%s: line %d: %v\n", path, n, err)
+			} else {
+				events = append(events, event{line: n, raw: string(raw), fields: fields})
+			}
 		}
-		events = append(events, event{line: n, raw: string(raw), fields: fields})
+		if readErr == io.EOF {
+			return events, nil
+		}
 	}
-	return events, sc.Err()
+}
+
+// parseEvent accepts exactly one JSON object per line.
+func parseEvent(raw []byte) (map[string]any, error) {
+	var fields map[string]any
+	dec := json.NewDecoder(bytes.NewReader(raw))
+	dec.UseNumber() // keep numbers as exact text so EventID 1 never looks like 1.0 or 1e+00
+	if err := dec.Decode(&fields); err != nil {
+		return nil, err
+	}
+	if fields == nil {
+		return nil, fmt.Errorf("not a JSON object")
+	}
+	if dec.More() {
+		return nil, fmt.Errorf("trailing data after JSON object")
+	}
+	return fields, nil
 }

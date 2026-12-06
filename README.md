@@ -125,7 +125,7 @@ The exit code is `1` when the log file can't be opened or no rule loads, `0` oth
 | :--- | :--- |
 | **Selections** | A map ANDs its fields; a list of maps ORs them; a list of values ORs them. |
 | **Modifiers** | `contains`, `startswith`, `endswith`, `re`, `all`. |
-| **Wildcards** | `*` and `?` in plain values; `\*` and `\?` for a literal star or question mark. |
+| **Wildcards** | `*` and `?` in plain values; `\*`, `\?` and `\\` for a literal star, question mark or backslash (so `C:\Users\\*\AppData` is a backslash then a wildcard). Any other backslash is literal. |
 | **Null** | `Field: null` matches when the field is absent. |
 | **Case** | Matching is case-insensitive, except `re`, which is used as written (add `(?i)` yourself). |
 | **Conditions** | `and`, `or`, `not`, parentheses, `1 of X*`, `all of X*`, `1 of them`, `all of them`. Precedence: `not` over `and` over `or`. |
@@ -163,8 +163,9 @@ One JSON object per line, with flat field names that match the rule's fields:
 | :--- | :--- |
 | **Numbers** | Kept as exact text, so `EventID: 1` matches `1` but not `11`. |
 | **Blank lines** | Skipped silently. |
+| **Bad lines** | Anything other than exactly one JSON object (invalid JSON, `null`, trailing data) is reported on stderr and skipped. |
 | **Line numbers** | 1-based raw file lines, so they line up with your editor. |
-| **Line size** | Up to 1 MiB per line. |
+| **Line size** | No limit. |
 
 <br>
 

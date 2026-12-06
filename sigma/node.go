@@ -111,13 +111,14 @@ func NewFieldMatch(field string, mods []string, values []any) (*FieldMatch, erro
 	return fm, nil
 }
 
-// shortcut: only \* and \? are escapes; other backslashes are literal (Sigma also treats \\ specially), upgrade if rules need it
+// wildcardToRegex follows Sigma escaping: \* \? \\ are literal *, ?, \;
+// any other backslash is a literal backslash.
 func wildcardToRegex(v string) string {
 	var b, lit strings.Builder
 	flush := func() { b.WriteString(regexp.QuoteMeta(lit.String())); lit.Reset() }
 	for i := 0; i < len(v); i++ {
 		switch c := v[i]; {
-		case c == '\\' && i+1 < len(v) && (v[i+1] == '*' || v[i+1] == '?'):
+		case c == '\\' && i+1 < len(v) && (v[i+1] == '*' || v[i+1] == '?' || v[i+1] == '\\'):
 			lit.WriteByte(v[i+1])
 			i++
 		case c == '*':

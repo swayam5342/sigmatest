@@ -48,6 +48,14 @@ func TestCompileSelectionKeywordsUnsupported(t *testing.T) {
 	}
 }
 
+func TestCompileSelectionEmpty(t *testing.T) {
+	for _, src := range []string{"{}\n", "[]\n"} {
+		if _, err := compileYAML(t, src); err == nil || !strings.Contains(err.Error(), "empty") {
+			t.Errorf("%q: got %v, want empty-selection error", src, err)
+		}
+	}
+}
+
 func TestCompileSelectionScalarValueTypes(t *testing.T) {
 	n, err := compileYAML(t, "EventID: 1\n")
 	if err != nil {
